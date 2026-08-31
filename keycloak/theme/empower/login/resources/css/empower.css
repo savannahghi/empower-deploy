@@ -1,0 +1,396 @@
+/* Reproduces the app's own login screen (@core/auth/components/skika-auth + login)
+   so the Keycloak page is indistinguishable from it.
+   Palette from @theme/styles/variants/empower.scss. */
+
+:root {
+  --empower-primary: #7a1129;
+  --empower-primary-hover: #d42350;
+  --empower-page: #faf4ef;
+  --empower-text: #22252a;
+  --empower-muted: #6b7280;
+  --empower-border: #dcd3cb;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body.empower-login {
+  font-family: Montserrat, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: var(--empower-text);
+  background: var(--empower-page);
+}
+
+.split {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Left: maroon panel with the hero copy and illustration. */
+.pane-brand {
+  flex: 0 0 50%;
+  background: var(--empower-primary);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+.brand-copy { max-width: 34rem; }
+
+.brand-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0 0 1rem;
+}
+
+.compliance {
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.compliance span { display: block; }
+.compliance span + span { margin-top: 0.35rem; }
+
+.compliance a {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.brand-art {
+  width: min(21rem, 70%);
+  height: auto;
+  margin-top: 2.5rem;
+}
+
+/* Right: the form column on the cream ground. */
+.pane-form {
+  flex: 0 0 50%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 2rem;
+  background: var(--empower-page);
+}
+
+.form-column {
+  width: 100%;
+  max-width: 19rem;
+}
+
+.logos {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.logo-empower { width: 130px; height: auto; }
+
+.logo-nci {
+  width: 160px;
+  height: auto;
+  border-left: 1px solid #ccc;
+  margin-left: 20px;
+  padding-left: 20px;
+}
+
+#kc-page-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--empower-primary);
+  margin: 0.5rem 0 0.25rem;
+}
+
+.slogan {
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin: 0 0 1.75rem;
+  color: var(--empower-text);
+}
+
+/* Keycloak's form markup, restyled to match the app's fields. */
+.form-group,
+#kc-form-login > div {
+  margin-bottom: 1rem;
+}
+
+label,
+.control-label,
+#kc-form-login label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--empower-primary);
+  margin-bottom: 0.35rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+.form-control {
+  width: 100%;
+  height: 2.85rem;
+  padding: 0 0.9rem;
+  font-size: 0.875rem;
+  color: var(--empower-text);
+  background: #fff;
+  border: 1px solid var(--empower-border);
+  border-radius: 4px;
+  box-shadow: none;
+  outline: none;
+}
+
+input::placeholder { color: #9aa0a6; }
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+.form-control:focus {
+  border-color: var(--empower-primary);
+  box-shadow: 0 0 0 3px rgba(122, 17, 41, 0.12);
+}
+
+/* Keycloak wraps the password field to hang a reveal button off it. */
+.pf-c-input-group,
+.kc-input-group,
+#kc-form-login .pf-v5-c-input-group {
+  display: flex;
+  align-items: stretch;
+}
+
+.pf-c-input-group input,
+.kc-input-group input { flex: 1; }
+
+button[aria-label="Show password"],
+button[aria-label="Hide password"],
+.pf-c-button.pf-m-control {
+  border: 1px solid var(--empower-border);
+  border-left: none;
+  border-radius: 0 4px 4px 0;
+  background: #fff;
+  color: var(--empower-muted);
+  padding: 0 0.7rem;
+  cursor: pointer;
+}
+
+input[type="submit"],
+button[type="submit"],
+.btn-primary,
+#kc-login {
+  width: 100%;
+  height: 2.9rem;
+  margin-top: 0.85rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--empower-primary);
+  background-image: none;
+  border: 1px solid var(--empower-primary);
+  border-radius: 4px;
+  text-shadow: none;
+  cursor: pointer;
+}
+
+input[type="submit"]:hover,
+button[type="submit"]:hover,
+.btn-primary:hover,
+#kc-login:hover {
+  background: var(--empower-primary-hover);
+  border-color: var(--empower-primary-hover);
+}
+
+input[type="submit"]:focus-visible,
+button[type="submit"]:focus-visible,
+#kc-login:focus-visible {
+  outline: 3px solid rgba(122, 17, 41, 0.35);
+  outline-offset: 2px;
+}
+
+/* "Forgot password? Reset" sits centred under the button. */
+#kc-form-options,
+#kc-registration-container,
+#kc-registration,
+#kc-info-wrapper {
+  margin-top: 1rem;
+  font-size: 0.8125rem;
+  text-align: center;
+  color: var(--empower-text);
+}
+
+a {
+  color: var(--empower-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+a:hover { text-decoration: underline; }
+
+#kc-form-options .checkbox { text-align: left; }
+
+/* Alerts in the brand's own red. */
+.alert {
+  margin-bottom: 1rem;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.8125rem;
+  border-radius: 4px;
+  border-left: 3px solid var(--empower-primary);
+  background: #fdf2f4;
+  color: var(--empower-primary);
+}
+
+.alert-success {
+  border-left-color: #1b7f4d;
+  background: #f0f9f4;
+  color: #145c38;
+}
+
+#input-error,
+#input-error-username,
+#input-error-password,
+.pf-c-form__helper-text.pf-m-error {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  color: var(--empower-primary);
+}
+
+/* Language switcher, top right, as in the app. */
+.locale {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.5rem;
+  font-size: 0.8125rem;
+}
+
+.locale button {
+  background: #fff;
+  border: 1px solid var(--empower-border);
+  border-radius: 4px;
+  padding: 0.3rem 0.7rem;
+  color: var(--empower-text);
+  cursor: pointer;
+}
+
+.locale-list {
+  list-style: none;
+  margin: 0.25rem 0 0;
+  padding: 0.25rem 0;
+  background: #fff;
+  border: 1px solid var(--empower-border);
+  border-radius: 4px;
+  position: absolute;
+  right: 0;
+  min-width: 8rem;
+}
+
+.locale-list li a {
+  display: block;
+  padding: 0.35rem 0.75rem;
+  font-weight: 500;
+  color: var(--empower-text);
+}
+
+.locale-list li a:hover {
+  background: var(--empower-page);
+  text-decoration: none;
+}
+
+@media (max-width: 900px) {
+  .split { flex-direction: column; }
+  .pane-brand { flex: none; padding: 2.5rem 1.5rem; }
+  .brand-art { display: none; }
+  .pane-form { flex: none; padding: 2.5rem 1.5rem 4rem; }
+  .form-column { max-width: 22rem; margin: 0 auto; }
+}
+
+/* The app's fields carry a prefix icon; mirror that with a background image. */
+input[type="text"],
+input[type="email"],
+input[name="username"] {
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOCIgaGVpZ2h0PSIxOCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM5YWEwYTYiIHN0cm9rZS13aWR0aD0iMS44IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxyZWN0IHg9IjIiIHk9IjQiIHdpZHRoPSIyMCIgaGVpZ2h0PSIxNiIgcng9IjIiLz48cGF0aCBkPSJtMjIgNy0xMCA2TDIgNyIvPjwvc3ZnPg==");
+  background-repeat: no-repeat;
+  background-position: 0.85rem center;
+  padding-left: 2.6rem;
+}
+
+input[type="password"],
+input[name="password"] {
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOCIgaGVpZ2h0PSIxOCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM5YWEwYTYiIHN0cm9rZS13aWR0aD0iMS44IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxyZWN0IHg9IjMiIHk9IjExIiB3aWR0aD0iMTgiIGhlaWdodD0iMTEiIHJ4PSIyIi8+PHBhdGggZD0iTTcgMTFWN2E1IDUgMCAwIDEgMTAgMHY0Ii8+PC9zdmc+");
+  background-repeat: no-repeat;
+  background-position: 0.85rem center;
+  padding-left: 2.6rem;
+}
+
+/* Keycloak emits the reset link above the submit button; the app shows
+   "Forgot password? Reset" centred beneath it. */
+#kc-form-login,
+#kc-reset-password-form {
+  display: flex;
+  flex-direction: column;
+}
+
+#kc-form-login .form-group,
+#kc-reset-password-form .form-group {
+  order: 0;
+}
+
+#kc-form-login #kc-form-buttons,
+#kc-reset-password-form #kc-form-buttons {
+  order: 1;
+}
+
+#kc-form-login .login-pf-settings,
+#kc-reset-password-form .login-pf-settings {
+  order: 2;
+  margin: 0.9rem 0 0;
+  text-align: center;
+}
+
+#kc-form-login .login-pf-settings > div:last-child::before {
+  content: "Forgot password? ";
+  font-weight: 400;
+  color: var(--empower-text);
+}
+
+#kc-form-login #kc-form-options:empty {
+  display: none;
+}
+
+/* The dropdown is collapsed until its button reports expanded. */
+.locale-list {
+  display: none;
+  z-index: 10;
+}
+
+#kc-locale-dropdown button[aria-expanded="true"] + .locale-list {
+  display: block;
+}
+
+/* On the reset page the submit button is nested inside .login-pf-settings
+   alongside the back link, so order within that block instead. */
+#kc-reset-password-form .login-pf-settings {
+  display: flex;
+  flex-direction: column;
+}
+
+#kc-reset-password-form .login-pf-settings #kc-form-buttons {
+  order: 1;
+}
+
+#kc-reset-password-form .login-pf-settings #kc-form-options {
+  order: 2;
+  margin-top: 0.9rem;
+  text-align: center;
+}

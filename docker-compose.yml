@@ -1,0 +1,92 @@
+name: empower
+
+services:
+  hapi-db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: hapi
+      POSTGRES_USER: hapi
+      POSTGRES_PASSWORD: hapi
+    volumes: [hapi-db-data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hapi"]
+      interval: 5s
+      retries: 20
+
+  advantage-db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: advantage
+      POSTGRES_USER: advantage
+      POSTGRES_PASSWORD: advantage
+    ports: ["5433:5432"]
+    volumes: [advantage-db-data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U advantage"]
+      interval: 5s
+      retries: 20
+
+  hapi:
+    image: hapiproject/hapi:v8.10.0-1
+    depends_on:
+      hapi-db: {condition: service_healthy}
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://hapi-db:5432/hapi
+      SPRING_DATASOURCE_USERNAME: hapi
+      SPRING_DATASOURCE_PASSWORD: hapi
+      SPRING_DATASOURCE_DRIVERCLASSNAME: org.postgresql.Driver
+      SPRING_JPA_PROPERTIES_HIBERNATE_DIALECT: ca.uhn.fhir.jpa.model.dialect.HapiFhirPostgres94Dialect
+      # Cap the JVM. HAPI otherwise sizes its heap from the container's share
+      # of host memory, which starves everything else on a small machine.
+      JAVA_TOOL_OPTIONS: "-Xmx1g -Xms256m"
+      HAPI_FHIR_FHIR_VERSION: R5
+      # Clinical validates resource ids with uuid.Parse in 15 places, because the
+      # FHIR store it was written against (Google Cloud Healthcare) issues UUIDs.
+      # HAPI's default sequential numeric ids fail every one of those checks.
+      HAPI_FHIR_SERVER_ID_STRATEGY: UUID
+      HAPI_FHIR_ALLOW_MULTIPLE_DELETE: "true"
+      HAPI_FHIR_ALLOW_EXTERNAL_REFERENCES: "true"
+      HAPI_FHIR_ENFORCE_REFERENTIAL_INTEGRITY_ON_WRITE: "false"
+      # Empower resources declare meta.profile against IG StructureDefinitions that
+      # are not in any of the three repos. Until the IG is seeded, do not validate.
+      HAPI_FHIR_VALIDATION_REQUESTS_ENABLED: "false"
+    ports: ["8090:8080"]
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.3.2
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      KC_HEALTH_ENABLED: "true"
+    volumes:
+      - "./keycloak/realm:/opt/keycloak/data/import:ro"
+      - "./keycloak/theme:/opt/keycloak/themes:ro"
+    ports: ["8081:8080"]
+
+  nats:
+    image: nats:2.10-alpine
+    command: ["-js", "-m", "8222"]
+    ports: ["4222:4222", "8222:8222"]
+
+  redis:
+    image: redis:alpine
+    ports: ["6379:6379"]
+
+  minio:
+    image: minio/minio:RELEASE.2023-05-04T21-44-30Z
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    ports: ["9000:9000", "9001:9001"]
+    volumes: [minio-data:/data]
+
+  gotenberg:
+    image: gotenberg/gotenberg:8
+    ports: ["3000:3000"]
+
+volumes:
+  advantage-db-data:
+  hapi-db-data:
+  minio-data:

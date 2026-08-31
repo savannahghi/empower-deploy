@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+
+# up.sh writes service logs here when LOGS points inside this directory
+.logs/

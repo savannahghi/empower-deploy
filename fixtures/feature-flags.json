@@ -1,0 +1,113 @@
+{
+  "status": 200,
+  "features": {
+    "prov_authenticationSetKeyCloakToTrue": {
+      "defaultValue": true
+    },
+    "prov_patientsDashboardSidebarLink": {
+      "defaultValue": false
+    },
+    "prov_appointmentsDashboardSidebarLink": {
+      "defaultValue": false
+    },
+    "prov_CareJourneysSidebarLink": {
+      "defaultValue": true
+    },
+    "prov_openCheckInCalendar": {
+      "defaultValue": true
+    },
+    "prov_showRecordPastVisitCheckbox": {
+      "defaultValue": true
+    },
+    "prov_visitType": {
+      "defaultValue": true
+    },
+    "prov_displayLanguagePreferenceInPatientForm": {
+      "defaultValue": true
+    },
+    "prov_2WayInboxChatSidebarLink": {
+      "defaultValue": false
+    },
+    "prov_BankDetailsSidebarLink": {
+      "defaultValue": false
+    },
+    "prov_BillingDashboardSidebarLink": {
+      "defaultValue": false
+    },
+    "prov_DirectPurchaseInvoicesSidebarLink": {
+      "defaultValue": false
+    },
+    "prov_ExecutiveDashboardSidebarLink": {
+      "defaultValue": false
+    },
+    "prov_MessageDashboardSidebarLink": {
+      "defaultValue": false
+    },
+    "prov_MobileMoneyDetailsSidebarLink": {
+      "defaultValue": false
+    },
+    "prov_NetworksSidebarLink": {
+      "defaultValue": false
+    },
+    "prov_PaymentsSidebarLink": {
+      "defaultValue": false
+    },
+    "prov_RecordsDigitizationDashboardSidebarLink": {
+      "defaultValue": false
+    },
+    "prov_SupplierPaymentRunsSidebarLink": {
+      "defaultValue": false
+    },
+    "prov_eTimsDashboardSidebarLink": {
+      "defaultValue": false
+    },
+    "prov_biometricsEnrollmentSidebarLink": {
+      "defaultValue": false
+    },
+    "prov_platformMFA": {
+      "defaultValue": false
+    },
+    "prov_displayWalletAlerts": {
+      "defaultValue": false
+    },
+    "prov_hideVisitAmounts": {
+      "defaultValue": false
+    },
+    "prov_enableBenefitServiceInStartVisit": {
+      "defaultValue": false
+    },
+    "prov_showDarkModeEmpower": {
+      "defaultValue": false
+    },
+    "prov_channelAttributionInPatientFormRequired": {
+      "defaultValue": false
+    },
+    "prov_displayChannelAttributionInPatientForm": {
+      "defaultValue": false
+    },
+    "prov_displayOperatingRegionInPatientForm": {
+      "defaultValue": false
+    },
+    "prov_displayParentInfoInPatientForm": {
+      "defaultValue": false
+    },
+    "prov_purchasePriceInAdjustmentFormRequired": {
+      "defaultValue": false
+    },
+    "prov_purchasePriceInInventoryFormRequired": {
+      "defaultValue": false
+    },
+    "prov_setAppointmentsToPendingStatus": {
+      "defaultValue": false
+    },
+    "prov_someFeature": {
+      "defaultValue": false
+    },
+    "prov_someOtherFeature": {
+      "defaultValue": false
+    },
+    "prov_hideDashboardsSidebarLink": {
+      "defaultValue": false
+    }
+  }
+}
