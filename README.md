@@ -78,7 +78,8 @@ has to be running.
 | Node | 20.19+ or 22.12+ | Angular 20 will not run on Node 19 |
 | Python | 3.11 | the backend pins it |
 
-Roughly 8 GB of RAM and 10 GB of disk. Building the frontend is the heaviest
+Roughly 8 GB of RAM and 10 GB of *free* disk — a full disk fails the frontend
+build with errors that never mention disk. Building the frontend is the heaviest
 step; if memory is tight, stop the containers while it runs.
 
 Check what you have:
@@ -253,11 +254,11 @@ In order, it creates:
 | `seeds/keycloak-roles.py` | 113 permission roles and `advantage-admin`, granted to the admin |
 | `seeds/keycloak-frontend-client.py` | the public `empower-frontend` client, with PKCE |
 | `seeds/keycloak_claims.py` | the `business_partner` claim on the realm and its clients |
-| `seeds/profiles.sh` | 32 FHIR StructureDefinitions, one per resource type clinical writes |
+| `seeds/profiles.sh` | 32 placeholder FHIR StructureDefinitions, one per resource type clinical writes. Clinical stamps `meta.profile` on everything it writes, and HAPI rejects a write whose profile is absent; these satisfy that without constraining anything |
 | `seeds/questionnaires.sh` | the three screening questionnaires |
 | `seeds/backend.py` | the demo organisation and the system admin |
 | `seeds/clinical-link.py` | the organisation ↔ clinical tenant and facility link |
-| `seeds/screening-queues.py` | the screening queues, named as the UI expects |
+| `seeds/screening-queues.py` | the screening queues, named as the UI expects. Breast and cervical; prostate is skipped where the backend has no queue type for it |
 
 ## Check it worked
 
@@ -330,8 +331,8 @@ Two pieces of realm configuration make that claim exist, both handled by
   ignore attributes the profile does not declare.
 - A protocol mapper on the `clinical` and `empower-frontend` clients.
 
-Run `./seed.sh` again after anything that recreates the realm, so both are back
-in place.
+Run `./seed.sh` again after anything that resets Keycloak's state, so both are
+back in place.
 
 Keycloak also wants a first and last name on every account; one without them
 cannot sign in.
@@ -427,8 +428,21 @@ Check the whole pathway whenever you want:
 Keycloak runs in development mode and keeps its data inside the container, so
 replacing the container resets the realm to
 `keycloak/realm/empower-realm.json`. That file carries the realm, its three
-clients and the admin user. The permission roles are not in it, so run
-`./seed.sh` after a reset to put them back.
+clients and the admin user — but not the permission roles, so run `./seed.sh`
+after a reset to put them back.
+
+The same applies whenever Keycloak loses state for any other reason, such as the
+container engine stopping abruptly or the disk filling up. The realm itself can
+survive while the roles do not, and the symptom is every request failing with
+`You do not have permission to perform this action` even though sign-in works.
+`./seed.sh` is idempotent, so running it is always safe. To confirm the roles are
+there:
+
+```bash
+curl -s "http://localhost:8081/realms/empower" > /dev/null && echo "realm ok"
+```
+
+and check the sidebar shows **User Setup** once signed in.
 
 ## Reference
 
